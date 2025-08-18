@@ -1,0 +1,32 @@
+{
+  "name": "educational-website",
+  "version": "1.0.0",
+  "description": "موقع تعليمي متطور لطلاب التربية والتكوين",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -c-1",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "education",
+    "website",
+    "arabic",
+    "french",
+    "indexeddb",
+    "responsive"
+  ],
+  "author": "طلاب شعبة التربية والتكوين",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/educational-website.git"
+  },
+  "homepage": "https://your-website.vercel.app"
+}

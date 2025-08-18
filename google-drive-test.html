@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار خاصية Google Drive</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .test-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+        
+        .test-section h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .example-links {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            margin: 20px 0;
+        }
+        
+        .example-link {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid #2563eb;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+        
+        .test-form {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            color: #1e40af;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .instructions {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .instructions h3 {
+            color: #d97706;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            color: #92400e;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 اختبار خاصية Google Drive</h1>
+        
+        <div class="test-section">
+            <h2>✨ الميزات الجديدة</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-title">روابط Google Drive</div>
+                    <div class="feature-desc">إضافة روابط مباشرة من Google Drive</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <div class="feature-title">عرض مباشر</div>
+                    <div class="feature-desc">عرض PDF، فيديو، صور مباشرة</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⬇️</div>
+                    <div class="feature-title">تحميل سريع</div>
+                    <div class="feature-desc">تحميل الملفات بضغطة واحدة</div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-title">بدون خادم</div>
+                    <div class="feature-desc">لا حاجة لخادم أو تخزين سحابي</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📋 كيفية الاستخدام</h2>
+            <div class="instructions">
+                <h3>خطوات إضافة ملف من Google Drive:</h3>
+                <ol>
+                    <li><strong>اذهب إلى Google Drive</strong> واختر الملف المطلوب</li>
+                    <li><strong>اضغط بزر الماوس الأيمن</strong> على الملف</li>
+                    <li><strong>اختر "مشاركة"</strong> ثم "نسخ الرابط"</li>
+                    <li><strong>عد إلى صفحة الإدارة</strong> وأضف الدرس الجديد</li>
+                    <li><strong>ضع الرابط</strong> في حقل "رابط Google Drive"</li>
+                    <li><strong>احفظ الدرس</strong> وسيظهر في الموقع مباشرة</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔗 أمثلة على الروابط</h2>
+            <div class="example-links">
+                <h3>روابط Google Drive المدعومة:</h3>
+                
+                <div class="example-link">
+                    <strong>PDF:</strong> https://drive.google.com/file/d/1ABC123.../view
+                </div>
+                
+                <div class="example-link">
+                    <strong>فيديو MP4:</strong> https://drive.google.com/file/d/1XYZ789.../view
+                </div>
+                
+                <div class="example-link">
+                    <strong>صورة:</strong> https://drive.google.com/file/d/1DEF456.../view
+                </div>
+                
+                <div class="example-link">
+                    <strong>مستند Word:</strong> https://drive.google.com/file/d/1GHI789.../view
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 اختبار الخاصية</h2>
+            <div class="test-form">
+                <div class="form-group">
+                    <label for="test-drive-link">رابط Google Drive للاختبار:</label>
+                    <input type="url" id="test-drive-link" 
+                           placeholder="https://drive.google.com/file/d/..." 
+                           value="https://drive.google.com/file/d/1ABC123DEF456/view">
+                </div>
+                
+                <button class="test-btn" onclick="testDriveLink()">
+                    🧪 اختبار الرابط
+                </button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>💡 نصائح مهمة</h2>
+            <ul>
+                <li><strong>تأكد من أن الملف قابل للمشاركة</strong> في Google Drive</li>
+                <li><strong>استخدم روابط "مشاهدة"</strong> وليس روابط "تحميل"</li>
+                <li><strong>الملفات الكبيرة</strong> قد تحتاج وقت أطول للتحميل</li>
+                <li><strong>PDF والفيديو</strong> يعملان بشكل مثالي</li>
+                <li><strong>الملفات الأخرى</strong> ستظهر كروابط تحميل</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🚀 الانتقال للاختبار</h2>
+            <div style="text-align: center;">
+                <a href="admin.html" style="
+                    display: inline-block;
+                    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+                    color: white;
+                    text-decoration: none;
+                    padding: 15px 30px;
+                    border-radius: 10px;
+                    font-weight: 600;
+                    font-size: 1.1rem;
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.transform='translateY(-3px)'" 
+                   onmouseout="this.style.transform='translateY(0)'">
+                    🔧 الذهاب لصفحة الإدارة
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function testDriveLink() {
+            const link = document.getElementById('test-drive-link').value;
+            
+            if (!link) {
+                alert('يرجى إدخال رابط Google Drive');
+                return;
+            }
+            
+            if (!link.includes('drive.google.com')) {
+                alert('يرجى إدخال رابط صحيح من Google Drive');
+                return;
+            }
+            
+            // تحويل الرابط إلى رابط مباشر
+            const directLink = convertGoogleDriveLink(link);
+            
+            // عرض النتيجة
+            const result = `
+                ✅ الرابط صحيح!
+                
+                📍 الرابط الأصلي:
+                ${link}
+                
+                🔗 الرابط المباشر:
+                ${directLink}
+                
+                📝 يمكنك الآن استخدام هذا الرابط في إضافة الدرس
+            `;
+            
+            alert(result);
+        }
+        
+        function convertGoogleDriveLink(originalLink) {
+            if (originalLink.includes('drive.google.com/file/d/')) {
+                const fileId = originalLink.match(/\/file\/d\/([a-zA-Z0-9-_]+)/);
+                if (fileId && fileId[1]) {
+                    return `https://drive.google.com/uc?export=download&id=${fileId[1]}`;
+                }
+            }
+            
+            if (originalLink.includes('uc?export=download')) {
+                return originalLink;
+            }
+            
+            return originalLink;
+        }
+    </script>
+</body>
+</html>

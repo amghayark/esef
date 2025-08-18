@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار التواريخ والترجمة</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .language-toggle { text-align: center; margin-bottom: 30px; }
+        .lang-btn { padding: 15px 30px; margin: 0 10px; border: 2px solid #2563eb; border-radius: 8px; background: white; color: #2563eb; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+        .lang-btn.active { background: #2563eb; color: white; }
+        .lang-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37,99,235,0.3); }
+        .test-section { margin: 30px 0; padding: 20px; border: 2px solid #e2e8f0; border-radius: 10px; }
+        .test-section h3 { color: #2563eb; margin-bottom: 20px; text-align: center; }
+        .date-example { background: #f8fafc; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #2563eb; }
+        .date-example strong { color: #1e40af; }
+        .file-type-example { background: #f0f9ff; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #0ea5e9; }
+        .file-type-example strong { color: #0369a1; }
+        .translation-example { background: #f0fdf4; padding: 15px; border-radius: 8px; margin: 10px 0; border-left: 4px solid #16a34a; }
+        .translation-example strong { color: #15803d; }
+        .current-lang { text-align: center; font-size: 18px; color: #64748b; margin-bottom: 20px; }
+        .test-button { display: block; width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; font-size: 16px; transition: all 0.3s; }
+        .test-button:hover { background: #1e40af; transform: translateY(-2px); }
+        .result { background: #f1f5f9; padding: 15px; border-radius: 8px; margin: 10px 0; border: 1px solid #cbd5e1; }
+        .result h4 { margin: 0 0 10px 0; color: #334155; }
+        .result p { margin: 5px 0; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="text-align: center; color: #2563eb; margin-bottom: 30px;">🧪 اختبار التواريخ والترجمة</h1>
+        
+        <div class="language-toggle">
+            <button class="lang-btn active" onclick="setLanguage('ar')">العربية</button>
+            <button class="lang-btn" onclick="setLanguage('fr')">Français</button>
+        </div>
+        
+        <div class="current-lang" id="current-lang">اللغة الحالية: العربية</div>
+        
+        <div class="test-section">
+            <h3>📅 اختبار التواريخ الميلادية</h3>
+            <p>اضغط على الأزرار أدناه لاختبار تنسيق التواريخ في اللغتين:</p>
+            
+            <button class="test-button" onclick="testDates()">اختبار التواريخ</button>
+            
+            <div id="dates-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📁 اختبار أنواع الملفات المترجمة</h3>
+            <p>اضغط على الأزرار أدناه لاختبار ترجمة أنواع الملفات:</p>
+            
+            <button class="test-button" onclick="testFileTypes()">اختبار أنواع الملفات</button>
+            
+            <div id="filetypes-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🌍 اختبار الترجمة الديناميكية</h3>
+            <p>اضغط على الأزرار أدناه لاختبار الترجمة الديناميكية:</p>
+            
+            <button class="test-button" onclick="testDynamicTexts()">اختبار النصوص الديناميكية</button>
+            
+            <div id="dynamic-result"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 أمثلة على التواريخ</h3>
+            
+            <div class="date-example">
+                <strong>العربية:</strong> الخامس عشر من يناير ألفين وأربعة وعشرون، الثالث من مارس ألفين وأربعة وعشرون، الحادي والعشرون من ديسمبر ألفين وأربعة وعشرون
+            </div>
+            
+            <div class="date-example">
+                <strong>Français:</strong> quinze janvier deux mille vingt-quatre, trois mars deux mille vingt-quatre, vingt-et-un décembre deux mille vingt-quatre
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔢 أمثلة على الأرقام المكتوبة</h3>
+            
+            <div class="date-example">
+                <strong>العربية:</strong> الأول، الثاني، الثالث، العاشر، الحادي عشر، العشرون، الحادي والعشرون، الثلاثون
+            </div>
+            
+            <div class="date-example">
+                <strong>Français:</strong> premier, deuxième, troisième, dixième, onzième, vingtième, vingt-et-unième, trentième
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📁 أمثلة على أنواع الملفات</h3>
+            
+            <div class="file-type-example">
+                <strong>العربية:</strong> فيديو (MP4)، صوت (MP3)، أرشيف (ZIP)
+            </div>
+            
+            <div class="file-type-example">
+                <strong>Français:</strong> Vidéo (MP4), Audio (MP3), Archive (ZIP)
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🌍 أمثلة على الترجمة</h3>
+            
+            <div class="translation-example">
+                <strong>العربية:</strong> عرض جميع الدروس، العودة للسنوات، فتح الملف
+            </div>
+            
+            <div class="translation-example">
+                <strong>Français:</strong> Voir tous les cours, Retour aux années, Ouvrir le fichier
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLanguage = 'ar';
+        
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            // تحديث الأزرار
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // تحديث اتجاه الصفحة
+            document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+            document.body.style.textAlign = lang === 'ar' ? 'right' : 'left';
+            
+            // تحديث النص
+            document.getElementById('current-lang').textContent = lang === 'ar' 
+                ? 'اللغة الحالية: العربية' 
+                : 'Langue actuelle: Français';
+            
+            // تحديث النصوص الأخرى
+            updatePageTexts();
+        }
+        
+        function updatePageTexts() {
+            // تحديث العناوين
+            const titles = document.querySelectorAll('h3');
+            if (currentLanguage === 'ar') {
+                titles[0].textContent = '📅 اختبار التواريخ الميلادية';
+                titles[1].textContent = '📁 اختبار أنواع الملفات المترجمة';
+                titles[2].textContent = '🌍 اختبار الترجمة الديناميكية';
+                titles[3].textContent = '📋 أمثلة على التواريخ';
+                titles[4].textContent = '🔢 أمثلة على الأرقام المكتوبة';
+                titles[5].textContent = '📁 أمثلة على أنواع الملفات';
+                titles[6].textContent = '🌍 أمثلة على الترجمة';
+            } else {
+                titles[0].textContent = '📅 Test des dates grégoriennes';
+                titles[1].textContent = '📁 Test des types de fichiers traduits';
+                titles[2].textContent = '🌍 Test de la traduction dynamique';
+                titles[3].textContent = '📋 Exemples de dates';
+                titles[4].textContent = '🔢 Exemples de nombres écrits';
+                titles[5].textContent = '📁 Exemples de types de fichiers';
+                titles[6].textContent = '🌍 Exemples de traduction';
+            }
+        }
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            
+            if (currentLanguage === 'ar') {
+                // العربية: التاريخ الميلادي مع أسماء الأشهر العربية والأرقام مكتوبة
+                const options = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    calendar: 'gregory' // استخدام التقويم الميلادي
+                };
+                
+                const dateStr = date.toLocaleDateString('ar-SA', options);
+                
+                // تحويل الأرقام إلى كلمات عربية
+                return convertNumbersToArabicWords(dateStr);
+            } else {
+                // الفرنسية: التاريخ الميلادي مع أسماء الأشهر الفرنسية والأرقام مكتوبة
+                const options = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+                
+                const dateStr = date.toLocaleDateString('fr-FR', options);
+                
+                // تحويل الأرقام إلى كلمات فرنسية
+                return convertNumbersToFrenchWords(dateStr);
+            }
+        }
+        
+        // تحويل الأرقام إلى كلمات عربية
+        function convertNumbersToArabicWords(dateStr) {
+            // استخراج اليوم والشهر والسنة
+            const parts = dateStr.split(' ');
+            if (parts.length < 3) return dateStr;
+            
+            const day = parseInt(parts[0]);
+            const month = parts[1];
+            const year = parseInt(parts[2]);
+            
+            // تحويل اليوم إلى كلمات
+            const dayWords = convertDayToArabicWords(day);
+            
+            // تحويل السنة إلى كلمات
+            const yearWords = convertYearToArabicWords(year);
+            
+            return `${dayWords} ${month} ${yearWords}`;
+        }
+        
+        // تحويل اليوم إلى كلمات عربية
+        function convertDayToArabicWords(day) {
+            const ones = ['', 'أول', 'ثاني', 'ثالث', 'رابع', 'خامس', 'سادس', 'سابع', 'ثامن', 'تاسع', 'عاشر'];
+            const tens = ['', '', 'عشر', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+            
+            if (day === 1) return 'الأول';
+            if (day === 2) return 'الثاني';
+            if (day === 3) return 'الثالث';
+            if (day === 4) return 'الرابع';
+            if (day === 5) return 'الخامس';
+            if (day === 6) return 'السادس';
+            if (day === 7) return 'السابع';
+            if (day === 8) return 'الثامن';
+            if (day === 9) return 'التاسع';
+            if (day === 10) return 'العاشر';
+            
+            if (day <= 19) {
+                return `${ones[day - 10]} عشر`;
+            }
+            
+            if (day % 10 === 0) {
+                return tens[Math.floor(day / 10)];
+            }
+            
+            return `${ones[day % 10]} و${tens[Math.floor(day / 10)]}`;
+        }
+        
+        // تحويل السنة إلى كلمات عربية
+        function convertYearToArabicWords(year) {
+            if (year === 2000) return 'ألفين';
+            if (year === 2001) return 'ألفين وواحد';
+            if (year === 2002) return 'ألفين واثنان';
+            if (year === 2003) return 'ألفين وثلاثة';
+            if (year === 2004) return 'ألفين وأربعة';
+            if (year === 2005) return 'ألفين وخمسة';
+            if (year === 2006) return 'ألفين وستة';
+            if (year === 2007) return 'ألفين وسبعة';
+            if (year === 2008) return 'ألفين وثمانية';
+            if (year === 2009) return 'ألفين وتسعة';
+            if (year === 2010) return 'ألفين وعشرة';
+            if (year === 2011) return 'ألفين وأحد عشر';
+            if (year === 2012) return 'ألفين واثنا عشر';
+            if (year === 2013) return 'ألفين وثلاثة عشر';
+            if (year === 2014) return 'ألفين وأربعة عشر';
+            if (year === 2015) return 'ألفين وخمسة عشر';
+            if (year === 2016) return 'ألفين وستة عشر';
+            if (year === 2017) return 'ألفين وسبعة عشر';
+            if (year === 2018) return 'ألفين وثمانية عشر';
+            if (year === 2019) return 'ألفين وتسعة عشر';
+            if (year === 2020) return 'ألفين وعشرون';
+            if (year === 2021) return 'ألفين وواحد وعشرون';
+            if (year === 2022) return 'ألفين واثنان وعشرون';
+            if (year === 2023) return 'ألفين وثلاثة وعشرون';
+            if (year === 2024) return 'ألفين وأربعة وعشرون';
+            if (year === 2025) return 'ألفين وخمسة وعشرون';
+            
+            // للسنوات الأخرى، نستخدم التنسيق العادي
+            return year.toString();
+        }
+        
+        // تحويل الأرقام إلى كلمات فرنسية
+        function convertNumbersToFrenchWords(dateStr) {
+            // استخراج اليوم والشهر والسنة
+            const parts = dateStr.split(' ');
+            if (parts.length < 3) return dateStr;
+            
+            const day = parseInt(parts[0]);
+            const month = parts[1];
+            const year = parseInt(parts[2]);
+            
+            // تحويل اليوم إلى كلمات
+            const dayWords = convertDayToFrenchWords(day);
+            
+            // تحويل السنة إلى كلمات
+            const yearWords = convertYearToFrenchWords(year);
+            
+            return `${dayWords} ${month} ${yearWords}`;
+        }
+        
+        // تحويل اليوم إلى كلمات فرنسية
+        function convertDayToFrenchWords(day) {
+            const ones = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+            const teens = ['dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize', 'dix-sept', 'dix-huit', 'dix-neuf'];
+            const tens = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante-dix', 'quatre-vingt', 'quatre-vingt-dix'];
+            
+            if (day === 1) return 'premier';
+            if (day <= 10) return ones[day];
+            if (day <= 19) return teens[day - 10];
+            
+            if (day % 10 === 0) {
+                if (day === 80) return 'quatre-vingts';
+                return tens[Math.floor(day / 10)];
+            }
+            
+            if (day <= 69) {
+                return `${tens[Math.floor(day / 10)]}-${ones[day % 10]}`;
+            }
+            
+            if (day <= 79) {
+                const remainder = day - 60;
+                if (remainder === 1) return 'soixante-et-onze';
+                return `soixante-${teens[remainder - 10]}`;
+            }
+            
+            if (day <= 89) {
+                if (day === 81) return 'quatre-vingt-un';
+                return `quatre-vingt-${ones[day % 10]}`;
+            }
+            
+            if (day <= 99) {
+                const remainder = day - 80;
+                if (remainder === 1) return 'quatre-vingt-onze';
+                return `quatre-vingt-${teens[remainder - 10]}`;
+            }
+            
+            return day.toString();
+        }
+        
+        // تحويل السنة إلى كلمات فرنسية
+        function convertYearToFrenchWords(year) {
+            if (year === 2000) return 'deux mille';
+            if (year === 2001) return 'deux mille un';
+            if (year === 2002) return 'deux mille deux';
+            if (year === 2003) return 'deux mille trois';
+            if (year === 2004) return 'deux mille quatre';
+            if (year === 2005) return 'deux mille cinq';
+            if (year === 2006) return 'deux mille six';
+            if (year === 2007) return 'deux mille sept';
+            if (year === 2008) return 'deux mille huit';
+            if (year === 2009) return 'deux mille neuf';
+            if (year === 2010) return 'deux mille dix';
+            if (year === 2011) return 'deux mille onze';
+            if (year === 2012) return 'deux mille douze';
+            if (year === 2013) return 'deux mille treize';
+            if (year === 2014) return 'deux mille quatorze';
+            if (year === 2015) return 'deux mille quinze';
+            if (year === 2016) return 'deux mille seize';
+            if (year === 2017) return 'deux mille dix-sept';
+            if (year === 2018) return 'deux mille dix-huit';
+            if (year === 2019) return 'deux mille dix-neuf';
+            if (year === 2020) return 'deux mille vingt';
+            if (year === 2021) return 'deux mille vingt-et-un';
+            if (year === 2022) return 'deux mille vingt-deux';
+            if (year === 2023) return 'deux mille vingt-trois';
+            if (year === 2024) return 'deux mille vingt-quatre';
+            if (year === 2025) return 'deux mille vingt-cinq';
+            
+            // للسنوات الأخرى، نستخدم التنسيق العادي
+            return year.toString();
+        }
+        
+        function getFileTypeName(type) {
+            const types = {
+                'pdf': {
+                    ar: 'PDF',
+                    fr: 'PDF'
+                },
+                'docx': {
+                    ar: 'Word (DOCX)',
+                    fr: 'Word (DOCX)'
+                },
+                'pptx': {
+                    ar: 'PowerPoint (PPTX)',
+                    fr: 'PowerPoint (PPTX)'
+                },
+                'mp4': {
+                    ar: 'فيديو (MP4)',
+                    fr: 'Vidéo (MP4)'
+                },
+                'mp3': {
+                    ar: 'صوت (MP3)',
+                    fr: 'Audio (MP3)'
+                },
+                'zip': {
+                    ar: 'أرشيف (ZIP)',
+                    fr: 'Archive (ZIP)'
+                }
+            };
+            
+            if (types[type]) {
+                return types[type][currentLanguage] || types[type]['ar'];
+            }
+            return type;
+        }
+        
+        function testDates() {
+            const testDates = [
+                '2024-01-15',
+                '2024-03-03',
+                '2024-06-21',
+                '2024-09-10',
+                '2024-12-25'
+            ];
+            
+            let result = '<h4>نتائج اختبار التواريخ:</h4>';
+            testDates.forEach(dateStr => {
+                const formattedDate = formatDate(dateStr);
+                result += `<p><strong>${dateStr}:</strong> ${formattedDate}</p>`;
+            });
+            
+            document.getElementById('dates-result').innerHTML = result;
+        }
+        
+        function testFileTypes() {
+            const testTypes = ['pdf', 'docx', 'pptx', 'mp4', 'mp3', 'zip'];
+            
+            let result = '<h4>نتائج اختبار أنواع الملفات:</h4>';
+            testTypes.forEach(type => {
+                const translatedType = getFileTypeName(type);
+                result += `<p><strong>${type}:</strong> ${translatedType}</p>`;
+            });
+            
+            document.getElementById('filetypes-result').innerHTML = result;
+        }
+        
+        function testDynamicTexts() {
+            const texts = {
+                'search_placeholder': {
+                    ar: 'ابحث عن درس أو مادة...',
+                    fr: 'Rechercher un cours ou une matière...'
+                },
+                'show_all_lessons': {
+                    ar: 'عرض جميع الدروس',
+                    fr: 'Voir tous les cours'
+                },
+                'back_to_years': {
+                    ar: 'العودة للسنوات',
+                    fr: 'Retour aux années'
+                },
+                'open_file': {
+                    ar: 'فتح الملف',
+                    fr: 'Ouvrir le fichier'
+                },
+                'go_to_location': {
+                    ar: 'الذهاب للموقع',
+                    fr: 'Aller à l\'emplacement'
+                }
+            };
+            
+            let result = '<h4>نتائج اختبار النصوص الديناميكية:</h4>';
+            Object.keys(texts).forEach(key => {
+                const text = texts[key][currentLanguage];
+                result += `<p><strong>${key}:</strong> ${text}</p>`;
+            });
+            
+            document.getElementById('dynamic-result').innerHTML = result;
+        }
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePageTexts();
+        });
+    </script>
+</body>
+</html>

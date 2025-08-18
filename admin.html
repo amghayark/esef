@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="إدارة الموقع - رفع ملفات الدروس" data-fr="Administration du site - Téléchargement des cours">إدارة الموقع - رفع ملفات الدروس</title>
+  <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.webp" alt="شعار المؤسسة" class="logo-img">
+                    <div class="logo-text">
+                        <h1 data-ar="إدارة الموقع التعليمي" data-fr="Administration du site éducatif">إدارة الموقع التعليمي</h1>
+                        <p data-ar="نظام رفع وإدارة ملفات الدروس" data-fr="Système de téléchargement et gestion des cours">نظام رفع وإدارة ملفات الدروس</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="lang-btn" onclick="toggleLanguage()">
+                        <span data-ar="Français" data-fr="العربية">Français</span>
+                    </button>
+                    <a href="index.html" class="home-btn" target="_blank" data-ar="العودة للموقع" data-fr">Retour au site">العودة للموقع</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="admin-main">
+        <div class="container">
+            <!-- قسم إضافة درس جديد -->
+            <section class="add-lesson-section">
+                <div class="section-header">
+                    <h2 data-ar="إضافة درس جديد" data-fr="Ajouter un nouveau cours">إضافة درس جديد</h2>
+                    <p data-ar="أضف ملفات الدروس بسرعة مع التصنيف التلقائي" data-fr="Ajoutez rapidement des fichiers de cours avec classification automatique">أضف ملفات الدروس بسرعة مع التصنيف التلقائي</p>
+                </div>
+
+                <form id="add-lesson-form" class="add-lesson-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lesson-title" data-ar="عنوان الدرس *" data-fr="Titre du cours *">عنوان الدرس *</label>
+                            <input type="text" id="lesson-title" name="title" required 
+                                   placeholder="مثال: درس القراءة - الوحدة الأولى" 
+                                   data-ar="مثال: درس القراءة - الوحدة الأولى" 
+                                   data-fr="Exemple: Leçon de lecture - Unité 1">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+          <div class="form-group">
+                            <label for="lesson-year" data-ar="السنة الدراسية *" data-fr">Année scolaire *">السنة الدراسية *</label>
+                            <select id="lesson-year" name="year" required>
+                                <option value="" data-ar="اختر السنة" data-fr="Choisir l'année">اختر السنة</option>
+                                <option value="1" data-ar="السنة الأولى" data-fr="Première année">السنة الأولى</option>
+                                <option value="2" data-ar="السنة الثانية" data-fr="Deuxième année">السنة الثانية</option>
+                                <option value="3" data-ar="السنة الثالثة" data-fr="Troisième année">السنة الثالثة</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+                            <label for="lesson-semester" data-ar="الفصل الدراسي *" data-fr">Semestre *">الفصل الدراسي *</label>
+                            <select id="lesson-semester" name="semester" required>
+                                <option value="" data-ar="اختر الفصل" data-fr="Choisir le semestre">اختر الفصل</option>
+                                <option value="1" data-ar="الفصل الأول" data-fr="Premier semestre">الفصل الأول</option>
+                                <option value="2" data-ar="الفصل الثاني" data-fr="Deuxième semestre">الفصل الثاني</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+                            <label for="lesson-module" data-ar="المادة *" data-fr">Matière *">المادة *</label>
+                            <select id="lesson-module" name="module" required>
+                                <option value="" data-ar="اختر المادة" data-fr="Choisir la matière">اختر المادة</option>
+                                <!-- سيتم ملؤها ديناميكياً -->
+            </select>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+                            <label for="lesson-file" data-ar="ملف الدرس *" data-fr="Fichier du cours *">ملف الدرس *</label>
+                            <div class="file-upload-area" onclick="document.getElementById('lesson-file').click()">
+                                <input type="file" id="lesson-file" name="file" required 
+                                       accept=".pdf,.docx,.pptx,.mp4,.mp3,.zip,.rar" style="display: none;">
+                                <div id="file-info">
+                                    <span data-ar="اسحب الملف هنا أو اضغط للاختيار" data-fr="Glissez le fichier ici ou cliquez pour choisir">اسحب الملف هنا أو اضغط للاختيار</span>
+                                    <small data-ar="يدعم: PDF, Word, PowerPoint, فيديو, صوت, أرشيف" data-fr="Supporte: PDF, Word, PowerPoint, vidéo, audio, archive">يدعم: PDF, Word, PowerPoint, فيديو, صوت, أرشيف</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lesson-drive-link" data-ar="رابط Google Drive (اختياري)" data-fr="Lien Google Drive (optionnel)">رابط Google Drive (اختياري)</label>
+                            <input type="url" id="lesson-drive-link" name="drive-link" 
+                                   placeholder="https://drive.google.com/file/d/..." 
+                                   data-ar="https://drive.google.com/file/d/..." 
+                                   data-fr="https://drive.google.com/file/d/...">
+                            <small class="form-help" data-ar="ضع رابط الملف من Google Drive لعرضه مباشرة في الموقع" data-fr="Placez le lien du fichier depuis Google Drive pour l'afficher directement sur le site">ضع رابط الملف من Google Drive لعرضه مباشرة في الموقع</small>
+                        </div>
+                    </div>
+          
+          <div class="form-group">
+                            <label for="lesson-description" data-ar="وصف الدرس (اختياري)" data-fr">Description du cours (optionnel)">وصف الدرس (اختياري)</label>
+                            <textarea id="lesson-description" name="description" rows="3" 
+                                      placeholder="مثال: تمارين القراءة - الوحدة الأولى - الفصل الأول" 
+                                      data-ar="مثال: تمارين القراءة - الوحدة الأولى - الفصل الأول" 
+                                      data-fr="Exemple: Exercices de lecture - Unité 1 - Semestre 1"></textarea>
+          </div>
+          </div>
+          
+          <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">📚</span>
+                            <span data-ar="حفظ ونشر الدرس" data-fr">Enregistrer et publier le cours">حفظ ونشر الدرس</span>
+                        </button>
+                        <button type="reset" class="btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            <span data-ar="إعادة تعيين" data-fr">Réinitialiser">إعادة تعيين</span>
+                        </button>
+          </div>
+        </form>
+      </section>
+
+            <!-- قسم إدارة الدروس -->
+            <section class="manage-lessons-section">
+                <div class="section-header">
+                    <h2 data-ar="إدارة الدروس" data-fr">Gestion des cours">إدارة الدروس</h2>
+                    <p data-ar="عرض وتعديل وحذف الدروس المضافة" data-fr">Afficher, modifier et supprimer les cours ajoutés">عرض وتعديل وحذف الدروس المضافة</p>
+                </div>
+
+                <!-- أدوات البحث والتصفية -->
+                <div class="search-filters">
+                    <div class="search-box">
+                        <input type="text" id="search-lessons" placeholder="ابحث عن درس..." 
+                               data-ar="ابحث عن درس..." data-fr="Rechercher un cours...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+
+                    <div class="filters">
+                        <select id="filter-year" data-ar="السنة" data-fr="Année">السنة</select>
+                        <select id="filter-semester" data-ar="الفصل" data-fr="Semestre">الفصل</select>
+                        <select id="filter-module" data-ar="المادة" data-fr="Matière">المادة</select>
+                        <button class="clear-filters" data-ar="مسح الفلاتر" data-fr">Effacer les filtres">مسح الفلاتر</button>
+                    </div>
+                </div>
+
+                <!-- جدول الدروس -->
+                <div class="lessons-table-container">
+                    <table class="lessons-table">
+                        <thead>
+                            <tr>
+                                <th data-ar="عنوان الدرس" data-fr="Titre du cours">عنوان الدرس</th>
+                                <th data-ar="السنة" data-fr="Année">السنة</th>
+                                <th data-ar="الفصل" data-fr">Semestre">الفصل</th>
+                                <th data-ar="المادة" data-fr="Matière">المادة</th>
+                                <th data-ar="نوع الملف" data-fr="Type de fichier">نوع الملف</th>
+                                <th data-ar="تاريخ الإضافة" data-fr="Date d'ajout">تاريخ الإضافة</th>
+                                <th data-ar="الإجراءات" data-fr="Actions">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lessons-table-body">
+                            <!-- سيتم ملؤها ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="total-lessons">0</span>
+                            <span class="stat-label" data-ar="درس إجمالي" data-fr">Cours total">درس إجمالي</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📁</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="total-files">0</span>
+                            <span class="stat-label" data-ar="ملف" data-fr">Fichiers">ملف</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="today-uploads">0</span>
+                            <span class="stat-label" data-ar="رفع اليوم" data-fr">Ajouts aujourd'hui">رفع اليوم</span>
+                        </div>
+                    </div>
+        </div>
+      </section>
+
+            <!-- قسم التصدير -->
+      <section class="export-section">
+                <div class="section-header">
+                    <h2 data-ar="تصدير البيانات" data-fr">Exportation des données">تصدير البيانات</h2>
+                    <p data-ar="تصدير قائمة الدروس والموارد" data-fr">Exporter la liste des cours et ressources">تصدير قائمة الدروس والموارد</p>
+                </div>
+
+        <div class="export-actions">
+                    <button class="btn-export" onclick="exportToJSON()">
+                        <span class="btn-icon">📄</span>
+                        <span data-ar="تصدير JSON" data-fr">Exporter JSON">تصدير JSON</span>
+                    </button>
+                    <button class="btn-export" onclick="exportToCSV()">
+                        <span class="btn-icon">📊</span>
+                        <span data-ar="تصدير CSV" data-fr">Exporter CSV">تصدير CSV</span>
+                    </button>
+                    <button class="btn-export" onclick="exportToExcel()">
+                        <span class="btn-icon">📈</span>
+                        <span data-ar="تصدير Excel" data-fr">Exporter Excel">تصدير Excel</span>
+                    </button>
+        </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- نافذة تعديل الدرس -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="تعديل الدرس" data-fr">Modifier le cours">تعديل الدرس</h3>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-lesson-form" class="edit-lesson-form">
+                <!-- نفس حقول النموذج الأصلي -->
+            </form>
+        </div>
+    </div>
+
+    <!-- رسائل التأكيد -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-ar="تأكيد الحذف" data-fr">Confirmer la suppression">تأكيد الحذف</h3>
+            </div>
+            <div class="modal-body">
+                <p data-ar="هل أنت متأكد من حذف هذا الدرس؟" data-fr">Êtes-vous sûr de vouloir supprimer ce cours ?">هل أنت متأكد من حذف هذا الدرس؟</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-danger" onclick="confirmDelete()" data-ar="نعم، احذف" data-fr">Oui, supprimer">نعم، احذف</button>
+                <button class="btn-secondary" onclick="closeConfirmModal()" data-ar="إلغاء" data-fr">Annuler">إلغاء</button>
+            </div>
+        </div>
+  </div>
+
+  <script src="admin-script.js"></script>
+</body>
+</html> 

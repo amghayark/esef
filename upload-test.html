@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظام رفع ملفات الدروس</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .test-section {
+            margin: 30px 0;
+            padding: 25px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+        
+        .test-section h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .feature-card li:before {
+            content: '✅';
+            position: absolute;
+            right: 0;
+            top: 8px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .success { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+        .warning { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+        .info { background: linear-gradient(135deg, #0891b2 0%, #0369a1 100%); }
+        
+        .code-block {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-left: 4px solid #2563eb;
+            overflow-x: auto;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .test-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .test-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 اختبار نظام رفع ملفات الدروس</h1>
+        
+        <div class="test-section">
+            <h2>🎯 نظرة عامة على النظام</h2>
+            <p>نظام رفع ملفات الدروس هو نظام متطور مصمم خصيصاً لإدارة الموقع التعليمي، يتيح للمسؤولين إضافة وتنظيم وإدارة ملفات الدروس بسهولة وكفاءة.</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>✨ الميزات الرئيسية</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📚 إضافة الدروس</h3>
+                    <ul>
+                        <li>نموذج إدخال شامل</li>
+                        <li>رفع ملفات متعددة الأنواع</li>
+                        <li>تصنيف تلقائي حسب السنة والفصل</li>
+                        <li>وصف تفصيلي للدروس</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🔍 البحث والتصفية</h3>
+                    <ul>
+                        <li>بحث فوري في العناوين</li>
+                        <li>فلاتر متقدمة حسب السنة</li>
+                        <li>تصفية حسب الفصل والمادة</li>
+                        <li>نتائج منظمة وواضحة</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>📊 الإدارة والتحكم</h3>
+                    <ul>
+                        <li>جدول منظم للدروس</li>
+                        <li>إمكانية التعديل والحذف</li>
+                        <li>إحصائيات مفصلة</li>
+                        <li>تصدير البيانات</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>🌍 دعم متعدد اللغات</h3>
+                    <ul>
+                        <li>عربية وفرنسية</li>
+                        <li>تبديل سلس بين اللغتين</li>
+                        <li>ترجمة شاملة للنصوص</li>
+                        <li>تواريخ بأرقام مكتوبة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📊 إحصائيات النظام</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">أنواع ملفات مدعومة</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">سنوات دراسية</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">فصول دراسية</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🔧</div>
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">وظيفة متقدمة</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🚀 كيفية الاختبار</h2>
+            <div class="test-buttons">
+                <a href="admin.html" class="test-btn success" target="_blank">🔧 صفحة الإدارة</a>
+                <a href="index.html" class="test-btn info" target="_blank">🏠 الصفحة الرئيسية</a>
+                <a href="test.html" class="test-btn warning" target="_blank">🧪 اختبار شامل</a>
+            </div>
+            
+            <h3>خطوات الاختبار:</h3>
+            <ol>
+                <li><strong>افتح صفحة الإدارة:</strong> اضغط على "صفحة الإدارة" لاختبار نظام رفع الملفات</li>
+                <li><strong>أضف درس جديد:</strong> املأ النموذج وارفع ملف تجريبي</li>
+                <li><strong>اختبر البحث:</strong> استخدم شريط البحث للعثور على الدروس</li>
+                <li><strong>جرب الفلاتر:</strong> استخدم فلاتر السنة والفصل والمادة</li>
+                <li><strong>اختبر التعديل:</strong> عدّل درس موجود</li>
+                <li><strong>اختبر الحذف:</strong> احذف درس تجريبي</li>
+                <li><strong>اختبر التصدير:</strong> صدّر البيانات إلى JSON أو CSV</li>
+                <li><strong>اختبر تبديل اللغة:</strong> انتقل بين العربية والفرنسية</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h2>💻 الكود التقني</h2>
+            
+            <h3>1. هيكل البيانات</h3>
+            <div class="code-block">
+const lessonData = {
+    id: Date.now().toString(),
+    title: "عنوان الدرس",
+    year: 1,                    // السنة الدراسية
+    semester: 1,                // الفصل الدراسي
+    module: "math",             // المادة
+    description: "وصف الدرس",
+    fileName: "lesson.pdf",
+    fileSize: "2.5 MB",
+    fileType: "PDF",
+    uploadDate: "2025-01-15T10:30:00.000Z",
+    fileUrl: "#",
+    downloads: 0
+};
+            </div>
+            
+            <h3>2. دعم أنواع الملفات</h3>
+            <div class="code-block">
+const supportedTypes = {
+    'pdf': 'PDF',
+    'docx': 'Word (DOCX)',
+    'pptx': 'PowerPoint (PPTX)',
+    'mp4': 'فيديو (MP4)',
+    'mp3': 'صوت (MP3)',
+    'zip': 'أرشيف (ZIP)',
+    'rar': 'أرشيف (RAR)'
+};
+            </div>
+            
+            <h3>3. نظام التصنيف</h3>
+            <div class="code-block">
+const modulesData = {
+    1: { // السنة الأولى
+        1: { // الفصل الأول
+            'math': { ar: 'الرياضيات', fr: 'Mathématiques' },
+            'arabic': { ar: 'اللغة العربية', fr: 'Langue arabe' },
+            'french': { ar: 'اللغة الفرنسية', fr: 'Langue française' },
+            'science': { ar: 'العلوم', fr: 'Sciences' }
+        }
+    }
+};
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎨 الميزات البصرية</h2>
+            <ul>
+                <li><strong>تصميم عصري:</strong> واجهة مستخدم جذابة وسهلة الاستخدام</li>
+                <li><strong>ألوان متناسقة:</strong> نظام ألوان احترافي ومريح للعين</li>
+                <li><strong>أيقونات واضحة:</strong> رموز مفهومة لجميع الوظائف</li>
+                <li><strong>تأثيرات بصرية:</strong> انتقالات سلسة وتأثيرات متقدمة</li>
+                <li><strong>تجاوب كامل:</strong> تصميم محسن لجميع الأجهزة</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔒 الأمان والموثوقية</h2>
+            <ul>
+                <li><strong>تحقق من الملفات:</strong> فحص نوع وحجم الملفات المرفوعة</li>
+                <li><strong>تخزين آمن:</strong> استخدام Local Storage للتخزين المحلي</li>
+                <li><strong>نسخ احتياطية:</strong> إمكانية تصدير البيانات بسهولة</li>
+                <li><strong>حماية البيانات:</strong> عدم فقدان البيانات عند تحديث الصفحة</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>📱 التجاوب والوصول</h2>
+            <ul>
+                <li><strong>جوال:</strong> تصميم محسن للهواتف الذكية</li>
+                <li><strong>تابلت:</strong> دعم كامل للأجهزة اللوحية</li>
+                <li><strong>كمبيوتر:</strong> واجهة محسنة للشاشات الكبيرة</li>
+                <li><strong>شاشات عالية الدقة:</strong> دعم الشاشات عالية الجودة</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🏆 النتيجة النهائية</h2>
+            <p>نظام رفع ملفات الدروس يوفر حلاً شاملاً ومتقدماً لإدارة المحتوى التعليمي، مع التركيز على:</p>
+            <ul>
+                <li>✅ <strong>سهولة الاستخدام:</strong> واجهة بديهية وبسيطة</li>
+                <li>✅ <strong>الكفاءة:</strong> رفع وتنظيم سريع للملفات</li>
+                <li>✅ <strong>المرونة:</strong> دعم أنواع متعددة من الملفات</li>
+                <li>✅ <strong>الأمان:</strong> حماية وموثوقية عالية</li>
+                <li>✅ <strong>التجاوب:</strong> عمل مثالي على جميع الأجهزة</li>
+                <li>✅ <strong>التعددية اللغوية:</strong> دعم العربية والفرنسية</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>📞 الدعم والمساعدة</h2>
+            <p>للاستفسارات أو المساعدة التقنية:</p>
+            <ul>
+                <li><strong>البريد الإلكتروني:</strong> amghayark@gmail.com</li>
+                <li><strong>واتساب:</strong> +212 691 869 062</li>
+                <li><strong>المؤسسة:</strong> المدرسة العليا للتربية والتكوين</li>
+                <li><strong>الجامعة:</strong> جامعة ابن زهر - أكادير</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

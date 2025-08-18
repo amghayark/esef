@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="الموارد التعليمية - التخصص الثنائي اللغة" data-fr="Ressources éducatives - Spécialisation bilingue">الموارد التعليمية - التخصص الثنائي اللغة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.webp" alt="شعار المؤسسة" class="logo-img">
+                    <div class="logo-text">
+                        <h1 data-ar="المدرسة العليا للتربية والتكوين" data-fr="École Supérieure d'Éducation et de Formation">المدرسة العليا للتربية والتكوين</h1>
+          <p data-ar="جامعة ابن زهر - أكادير" data-fr="Université Ibn Zohr - Agadir">جامعة ابن زهر - أكادير</p>
+        </div>
+      </div>
+      <div class="header-actions">
+                    <button class="lang-btn" onclick="toggleLanguage()">
+          <span data-ar="Français" data-fr="العربية">Français</span>
+        </button>
+                <div class="admin-link">
+                    <a href="login.html" class="admin-btn" data-ar="إدارة الموقع" data-fr="Administration du site">إدارة الموقع</a>
+                </div>
+      </div>
+    </div>
+  </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <div class="container">
+            <!-- قسم المقدمة -->
+            <section class="intro">
+                <h2 data-ar="موارد تخصص: التعليم الابتدائي (ثنائي اللغة)" data-fr="Ressources de spécialisation: Enseignement primaire (bilingue)">موارد تخصص: التعليم الابتدائي (ثنائي اللغة)</h2>
+                <p data-ar="منصة أكاديمية منظمة لعرض جميع الدروس والموارد حسب السنوات والفصول والمقررات" data-fr="Plateforme académique organisée pour présenter tous les cours et ressources selon les années, semestres et matières">منصة أكاديمية منظمة لعرض جميع الدروس والموارد حسب السنوات والفصول والمقررات</p>
+                <p class="subtitle" data-ar="اختر السنة الدراسية للبدء في تصفح الموارد التعليمية" data-fr="Choisissez l'année scolaire pour commencer à parcourir les ressources éducatives">اختر السنة الدراسية للبدء في تصفح الموارد التعليمية</p>
+            </section>
+
+            <!-- قسم البحث السريع -->
+            <section class="quick-search">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="quick-search-input" placeholder="ابحث عن درس أو مادة..." class="search-input" data-ar="ابحث عن درس أو مادة..." data-fr="Rechercher un cours ou une matière...">
+                        <button class="search-btn" onclick="performQuickSearch()">
+                            <span>🔍</span>
+                        </button>
+                    </div>
+                    <button class="show-all-btn" onclick="showAllLessons()">
+                        <span class="btn-icon">📚</span>
+                        <span class="btn-text" data-ar="عرض جميع الدروس" data-fr="Voir tous les cours">عرض جميع الدروس</span>
+                    </button>
+      </div>
+    </section>
+
+            <!-- قسم السنوات -->
+            <section class="years">
+                <h3 class="section-title" data-ar="اختر السنة الدراسية" data-fr="Choisissez l'année scolaire">اختر السنة الدراسية</h3>
+        <div class="years-grid">
+                    <div class="year-card" onclick="showYear(1)">
+                        <div class="year-icon">1️⃣</div>
+                        <h3 data-ar="السنة الأولى" data-fr="Première année">السنة الأولى</h3>
+                        <p>Première année</p>
+                        <div class="year-stats">
+                            <span data-ar="2 فصل" data-fr="2 semestres">2 فصل</span>
+                            <span data-ar="16 مادة" data-fr="16 matières">16 مادة</span>
+                        </div>
+                    </div>
+                    <div class="year-card" onclick="showYear(2)">
+                        <div class="year-icon">2️⃣</div>
+                        <h3 data-ar="السنة الثانية" data-fr="Deuxième année">السنة الثانية</h3>
+                        <p>Deuxième année</p>
+                        <div class="year-stats">
+                            <span data-ar="2 فصل" data-fr="2 semestres">2 فصل</span>
+                            <span data-ar="15 مادة" data-fr="15 matières">15 مادة</span>
+                        </div>
+                    </div>
+                    <div class="year-card" onclick="showYear(3)">
+                        <div class="year-icon">3️⃣</div>
+                        <h3 data-ar="السنة الثالثة" data-fr="Troisième année">السنة الثالثة</h3>
+                        <p>Troisième année</p>
+                        <div class="year-stats">
+                            <span data-ar="2 فصل" data-fr="2 semestres">2 فصل</span>
+                            <span data-ar="12 مادة" data-fr="12 matières">12 مادة</span>
+                        </div>
+        </div>
+      </div>
+    </section>
+
+            <!-- قسم عرض المواد -->
+            <section class="content" id="content" style="display: none;">
+                <div class="content-header">
+                    <button class="back-btn" onclick="hideContent()">
+                        <span class="btn-icon">←</span>
+                        <span class="btn-text" data-ar="العودة للسنوات" data-fr="Retour aux années">العودة للسنوات</span>
+                    </button>
+                    <h2 id="year-title"></h2>
+    </div>
+                
+                <div class="semesters" id="semesters"></div>
+  </section>
+
+            <!-- قسم عرض جميع الدروس -->
+            <section class="all-lessons" id="all-lessons" style="display: none;">
+                <div class="content-header">
+                    <button class="back-btn" onclick="hideAllLessons()">
+                        <span class="btn-icon">←</span>
+                        <span class="btn-text" data-ar="العودة للرئيسية" data-fr="Retour à l'accueil">العودة للرئيسية</span>
+                    </button>
+                    <h2 data-ar="جميع الدروس والموارد" data-fr="Tous les cours et ressources">جميع الدروس والموارد</h2>
+      </div>
+                
+                <div class="lessons-grid" id="lessons-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p data-ar="مشروع طلابي — شعبة التربية والتكوين" data-fr="Projet étudiant — Département d'Éducation et de Formation">مشروع طلابي — شعبة التربية والتكوين</p>
+                    <p data-ar="© 2025 جميع الحقوق محفوظة" data-fr="© 2025 Tous droits réservés">© 2025 جميع الحقوق محفوظة</p>
+        </div>
+                <div class="footer-contact">
+                    <p data-ar="البريد الإلكتروني:" data-fr="E-mail:">البريد الإلكتروني: <a href="mailto:amghayark@gmail.com">amghayark@gmail.com</a></p>
+                    <p data-ar="واتساب:" data-fr="WhatsApp:">واتساب: <a href="https://wa.me/212691869062" target="_blank">+212 691 869 062</a></p>
+        </div>
+                <div class="footer-links">
+                    <a href="admin.html" data-ar="الإدارة" data-fr="Administration">الإدارة</a>
+                    <a href="google-drive-test.html" data-ar="اختبار Google Drive" data-fr="Test Google Drive">اختبار Google Drive</a>
+                    <a href="test.html" data-ar="اختبار الموقع" data-fr="Test du site">اختبار الموقع</a>
+                </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
