@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول PDF إلى لعبة تعليمية - Convertisseur PDF en jeu éducatif</title>
+    <link rel="stylesheet" href="french-game-style.css">
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.webp" alt="شعار المؤسسة" class="logo-img">
+                    <div class="logo-text">
+                        <h1>محول الدروس إلى ألعاب تفاعلية</h1>
+                        <p>Convertisseur de cours en jeux interactifs</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="lang-btn" onclick="toggleLanguage()">
+                        <span id="lang-text">Français</span>
+                    </button>
+                    <a href="index.html" class="back-home-btn">
+                        <span>🏠</span>
+                        <span id="home-text">العودة للرئيسية</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+        <div class="container">
+            <!-- قسم رفع الملف -->
+            <section class="upload-section" id="upload-section">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <h2>
+                            <span class="icon">📄</span>
+                            <span id="upload-title">ارفع درسك الفرنسي</span>
+                        </h2>
+                        <p id="upload-desc">قم برفع ملف PDF أو أدخل النص مباشرة لتحويله إلى لعبة تفاعلية</p>
+                    </div>
+
+                    <div class="upload-options">
+                        <!-- خيار رفع PDF -->
+                        <div class="upload-option">
+                            <div class="upload-zone" id="pdf-drop-zone">
+                                <input type="file" id="pdf-input" accept=".pdf" hidden>
+                                <label for="pdf-input" class="upload-label">
+                                    <span class="upload-icon">📤</span>
+                                    <span id="pdf-upload-text">اسحب ملف PDF هنا أو اضغط للاختيار</span>
+                                    <span class="upload-hint" id="pdf-hint">يدعم ملفات PDF فقط</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="divider">
+                            <span id="or-text">أو</span>
+                        </div>
+
+                        <!-- خيار إدخال النص -->
+                        <div class="upload-option">
+                            <div class="text-input-zone">
+                                <textarea
+                                    id="text-input"
+                                    rows="8"
+                                    placeholder="أدخل نص الدرس الفرنسي هنا...&#10;&#10;مثال:&#10;Le Verbe Être&#10;Je suis - أنا&#10;Tu es - أنت&#10;Il/Elle est - هو/هي&#10;Nous sommes - نحن&#10;Vous êtes - أنتم&#10;Ils/Elles sont - هم/هن"></textarea>
+                                <div class="text-input-actions">
+                                    <button class="btn btn-secondary" onclick="clearTextInput()">
+                                        <span>🗑️</span>
+                                        <span id="clear-text">مسح</span>
+                                    </button>
+                                    <button class="btn btn-primary" onclick="processText()">
+                                        <span>🎮</span>
+                                        <span id="create-game-text">إنشاء اللعبة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خيارات اللعبة -->
+                    <div class="game-options" id="game-options" style="display: none;">
+                        <h3 id="options-title">اختر نوع اللعبة:</h3>
+                        <div class="game-types-grid">
+                            <div class="game-type-card" onclick="startGame('flashcards')">
+                                <div class="game-type-icon">🃏</div>
+                                <h4 id="flashcards-title">بطاقات الذاكرة</h4>
+                                <p id="flashcards-desc">احفظ المفردات والعبارات</p>
+                            </div>
+                            <div class="game-type-card" onclick="startGame('quiz')">
+                                <div class="game-type-icon">❓</div>
+                                <h4 id="quiz-title">اختبار تفاعلي</h4>
+                                <p id="quiz-desc">اختبر فهمك للدرس</p>
+                            </div>
+                            <div class="game-type-card" onclick="startGame('fillblanks')">
+                                <div class="game-type-icon">✍️</div>
+                                <h4 id="fillblanks-title">ملء الفراغات</h4>
+                                <p id="fillblanks-desc">أكمل الجمل الناقصة</p>
+                            </div>
+                            <div class="game-type-card" onclick="startGame('matching')">
+                                <div class="game-type-icon">🔗</div>
+                                <h4 id="matching-title">مطابقة الكلمات</h4>
+                                <p id="matching-desc">اربط الكلمات بمعانيها</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم اللعبة -->
+            <section class="game-section" id="game-section" style="display: none;">
+                <!-- رأس اللعبة -->
+                <div class="game-header">
+                    <button class="back-btn" onclick="backToOptions()">
+                        <span>←</span>
+                        <span id="back-text">رجوع</span>
+                    </button>
+                    <div class="game-title">
+                        <h2 id="current-game-title"></h2>
+                    </div>
+                    <div class="game-score">
+                        <div class="score-item">
+                            <span id="score-label">النقاط:</span>
+                            <span id="score-value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span id="progress-label">التقدم:</span>
+                            <span id="progress-value">0/0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محتوى اللعبة -->
+                <div class="game-content" id="game-content">
+                    <!-- سيتم ملؤه ديناميكياً حسب نوع اللعبة -->
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="game-controls" id="game-controls">
+                    <button class="btn btn-secondary" onclick="previousQuestion()">
+                        <span>←</span>
+                        <span id="prev-text">السابق</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="nextQuestion()">
+                        <span id="next-text">التالي</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- نتيجة اللعبة -->
+                <div class="game-result" id="game-result" style="display: none;">
+                    <div class="result-card">
+                        <div class="result-icon">🎉</div>
+                        <h2 id="result-title">أحسنت!</h2>
+                        <div class="result-stats">
+                            <div class="stat-item">
+                                <span id="final-score-label">النقاط النهائية:</span>
+                                <span id="final-score" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span id="correct-label">إجابات صحيحة:</span>
+                                <span id="correct-answers" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span id="accuracy-label">نسبة النجاح:</span>
+                                <span id="accuracy" class="stat-value">0%</span>
+                            </div>
+                        </div>
+                        <div class="result-actions">
+                            <button class="btn btn-primary" onclick="restartGame()">
+                                <span>🔄</span>
+                                <span id="restart-text">إعادة اللعبة</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="backToOptions()">
+                                <span>🎮</span>
+                                <span id="change-game-text">تغيير اللعبة</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم التعليمات -->
+            <section class="instructions-section">
+                <div class="instructions-card">
+                    <h3>
+                        <span class="icon">💡</span>
+                        <span id="instructions-title">كيف تستخدم المحول؟</span>
+                    </h3>
+                    <ol class="instructions-list">
+                        <li>
+                            <strong id="step1-title">ارفع ملف PDF أو أدخل النص:</strong>
+                            <span id="step1-desc">يمكنك رفع ملف PDF للدرس أو نسخ النص مباشرة</span>
+                        </li>
+                        <li>
+                            <strong id="step2-title">اختر نوع اللعبة:</strong>
+                            <span id="step2-desc">اختر من بين 4 أنواع مختلفة من الألعاب التفاعلية</span>
+                        </li>
+                        <li>
+                            <strong id="step3-title">ابدأ التعلم:</strong>
+                            <span id="step3-desc">استمتع باللعب واحفظ الدرس بطريقة ممتعة وتفاعلية</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="tips-card">
+                    <h3>
+                        <span class="icon">✨</span>
+                        <span id="tips-title">نصائح للحصول على أفضل النتائج:</span>
+                    </h3>
+                    <ul class="tips-list">
+                        <li id="tip1">تأكد من أن النص يحتوي على مفردات أو عبارات مترجمة</li>
+                        <li id="tip2">استخدم تنسيق واضح: "الكلمة الفرنسية - الترجمة العربية"</li>
+                        <li id="tip3">يمكنك إضافة جمل كاملة لممارسة القواعد</li>
+                        <li id="tip4">جرب أنواع مختلفة من الألعاب لتنويع التعلم</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p id="footer-text1">مشروع طلابي — شعبة التربية والتكوين</p>
+                    <p>© 2025 جميع الحقوق محفوظة</p>
+                </div>
+                <div class="footer-contact">
+                    <p>البريد الإلكتروني: <a href="mailto:amghayark@gmail.com">amghayark@gmail.com</a></p>
+                    <p>واتساب: <a href="https://wa.me/212691869062" target="_blank">+212 691 869 062</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- تحميل مكتبة PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="french-game-script.js"></script>
+</body>
+</html>
