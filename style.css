@@ -119,7 +119,7 @@ body[lang="fr"] {
   align-items: center;
 }
 
-.lang-btn, .admin-btn {
+.lang-btn, .admin-btn, .game-btn {
     padding: 12px 24px;
     border: 2px solid var(--border);
     border-radius: var(--radius-lg);
@@ -134,7 +134,13 @@ body[lang="fr"] {
   overflow: hidden;
 }
 
-.lang-btn::before, .admin-btn::before {
+.game-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+}
+
+.lang-btn::before, .admin-btn::before, .game-btn::before {
   content: '';
   position: absolute;
   top: 0;
@@ -146,15 +152,19 @@ body[lang="fr"] {
   z-index: -1;
 }
 
-.lang-btn:hover::before, .admin-btn:hover::before {
+.lang-btn:hover::before, .admin-btn:hover::before, .game-btn:hover::before {
     left: 0;
 }
 
-.lang-btn:hover, .admin-btn:hover {
+.lang-btn:hover, .admin-btn:hover, .game-btn:hover {
     color: white;
     border-color: var(--primary);
     transform: translateY(-2px);
   box-shadow: var(--shadow-xl);
+}
+
+.game-btn:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
 
 /* المحتوى الرئيسي */
