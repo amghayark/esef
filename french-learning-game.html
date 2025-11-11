@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة تعلم الفرنسية | French Learning Game</title>
+    <link rel="stylesheet" href="french-game-style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.webp" alt="شعار المؤسسة" class="logo-img">
+                    <div class="logo-text">
+                        <h1>لعبة تعلم الفرنسية</h1>
+                        <p>French Learning Game</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="index.html" class="back-home-btn">العودة للرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+        <div class="container">
+            <!-- قسم رفع ملف PDF -->
+            <section class="upload-section" id="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">📄</div>
+                    <h2>ارفع ملف PDF باللغة الفرنسية</h2>
+                    <p>اختر ملف PDF يحتوي على درس باللغة الفرنسية وسنحوله إلى لعبة تفاعلية</p>
+                    <div class="upload-zone" id="upload-zone">
+                        <input type="file" id="pdf-input" accept=".pdf" hidden>
+                        <label for="pdf-input" class="upload-label">
+                            <span class="upload-icon-large">📤</span>
+                            <span class="upload-text">اضغط لاختيار ملف PDF أو اسحبه هنا</span>
+                        </label>
+                    </div>
+                    <div class="progress-bar" id="progress-bar" style="display: none;">
+                        <div class="progress-fill" id="progress-fill"></div>
+                        <span class="progress-text" id="progress-text">0%</span>
+                    </div>
+                </div>
+
+                <!-- خيارات إضافية -->
+                <div class="options-card" style="display: none;" id="options-card">
+                    <h3>أو أدخل النص مباشرة</h3>
+                    <textarea id="manual-text" placeholder="الصق النص الفرنسي هنا...&#10;&#10;يمكنك إضافة:&#10;- مفردات (كلمة: ترجمة)&#10;- جمل&#10;- قواعد&#10;&#10;مثال:&#10;Bonjour: مرحبا&#10;Comment allez-vous?: كيف حالك؟"></textarea>
+                    <button class="btn-primary" onclick="processManualText()">معالجة النص</button>
+                </div>
+
+                <button class="toggle-manual-btn" onclick="toggleManualInput()">
+                    <span id="toggle-text">إدخال نص يدوياً</span>
+                </button>
+            </section>
+
+            <!-- قسم اختيار نوع اللعبة -->
+            <section class="game-selection" id="game-selection" style="display: none;">
+                <h2 class="section-title">اختر نوع اللعبة</h2>
+                <div class="games-grid">
+                    <div class="game-card" onclick="startGame('flashcards')">
+                        <div class="game-icon">🎴</div>
+                        <h3>بطاقات التذكر</h3>
+                        <p>Flashcards</p>
+                        <p class="game-description">راجع المفردات والجمل بشكل تفاعلي</p>
+                    </div>
+                    <div class="game-card" onclick="startGame('quiz')">
+                        <div class="game-icon">❓</div>
+                        <h3>اختبار تفاعلي</h3>
+                        <p>Quiz</p>
+                        <p class="game-description">اختبر معرفتك بأسئلة متعددة الخيارات</p>
+                    </div>
+                    <div class="game-card" onclick="startGame('matching')">
+                        <div class="game-icon">🔗</div>
+                        <h3>مطابقة الكلمات</h3>
+                        <p>Matching</p>
+                        <p class="game-description">اربط الكلمات الفرنسية بترجمتها العربية</p>
+                    </div>
+                    <div class="game-card" onclick="startGame('typing')">
+                        <div class="game-icon">⌨️</div>
+                        <h3>تمرين الكتابة</h3>
+                        <p>Typing</p>
+                        <p class="game-description">تدرب على كتابة الكلمات الفرنسية</p>
+                    </div>
+                    <div class="game-card" onclick="startGame('listening')">
+                        <div class="game-icon">🔊</div>
+                        <h3>الاستماع والنطق</h3>
+                        <p>Listening</p>
+                        <p class="game-description">استمع للنطق الصحيح وتدرب</p>
+                    </div>
+                    <div class="game-card" onclick="startGame('memory')">
+                        <div class="game-icon">🧩</div>
+                        <h3>لعبة الذاكرة</h3>
+                        <p>Memory Game</p>
+                        <p class="game-description">اقلب البطاقات وجد المطابقات</p>
+                    </div>
+                </div>
+                <button class="btn-back" onclick="backToUpload()">
+                    <span>←</span> تحميل ملف جديد
+                </button>
+            </section>
+
+            <!-- منطقة اللعب -->
+            <section class="game-area" id="game-area" style="display: none;">
+                <!-- بطاقات التذكر -->
+                <div class="flashcards-game game-content" id="flashcards-game">
+                    <div class="game-header">
+                        <h2>بطاقات التذكر</h2>
+                        <div class="game-progress">
+                            <span id="card-counter">0 / 0</span>
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill-mini" id="flashcard-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flashcard-container">
+                        <div class="flashcard" id="flashcard" onclick="flipCard()">
+                            <div class="flashcard-front">
+                                <div class="card-content" id="card-front"></div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-content" id="card-back"></div>
+                            </div>
+                        </div>
+                        <div class="card-hint" id="card-hint">اضغط على البطاقة لقلبها</div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn-control" onclick="previousCard()" id="prev-btn">
+                            <span>←</span> السابق
+                        </button>
+                        <button class="btn-control btn-speak" onclick="speakCard()">
+                            <span>🔊</span> استمع
+                        </button>
+                        <button class="btn-control" onclick="nextCard()" id="next-btn">
+                            التالي <span>→</span>
+                        </button>
+                    </div>
+                    <div class="knowledge-buttons">
+                        <button class="btn-know" onclick="markCard('know')">
+                            ✓ أعرفها
+                        </button>
+                        <button class="btn-review" onclick="markCard('review')">
+                            ↻ أراجعها
+                        </button>
+                        <button class="btn-learn" onclick="markCard('learn')">
+                            ✎ أتعلمها
+                        </button>
+                    </div>
+                </div>
+
+                <!-- اختبار تفاعلي -->
+                <div class="quiz-game game-content" id="quiz-game">
+                    <div class="game-header">
+                        <h2>اختبار تفاعلي</h2>
+                        <div class="quiz-stats">
+                            <span class="stat">السؤال: <strong id="quiz-counter">0/0</strong></span>
+                            <span class="stat">النتيجة: <strong id="quiz-score">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="quiz-container">
+                        <div class="question-card">
+                            <div class="question-text" id="question-text"></div>
+                            <div class="options-container" id="options-container"></div>
+                        </div>
+                        <div class="feedback-message" id="feedback-message"></div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn-control" onclick="nextQuestion()">
+                            السؤال التالي <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- مطابقة الكلمات -->
+                <div class="matching-game game-content" id="matching-game">
+                    <div class="game-header">
+                        <h2>مطابقة الكلمات</h2>
+                        <div class="matching-stats">
+                            <span class="stat">المتبقي: <strong id="remaining-matches">0</strong></span>
+                            <span class="stat">الوقت: <strong id="timer">00:00</strong></span>
+                        </div>
+                    </div>
+                    <div class="matching-container">
+                        <div class="matching-column" id="french-column"></div>
+                        <div class="matching-column" id="arabic-column"></div>
+                    </div>
+                </div>
+
+                <!-- تمرين الكتابة -->
+                <div class="typing-game game-content" id="typing-game">
+                    <div class="game-header">
+                        <h2>تمرين الكتابة</h2>
+                        <div class="typing-stats">
+                            <span class="stat">الكلمة: <strong id="typing-counter">0/0</strong></span>
+                            <span class="stat">الصحيحة: <strong id="typing-correct">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="typing-container">
+                        <div class="word-to-type">
+                            <div class="arabic-word" id="arabic-word"></div>
+                            <div class="type-hint">اكتب الترجمة بالفرنسية</div>
+                        </div>
+                        <input type="text" id="typing-input" class="typing-input" placeholder="اكتب هنا..." autocomplete="off">
+                        <div class="typing-feedback" id="typing-feedback"></div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn-control" onclick="checkTyping()">
+                            تحقق <span>✓</span>
+                        </button>
+                        <button class="btn-control" onclick="skipWord()">
+                            تخطي <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- الاستماع والنطق -->
+                <div class="listening-game game-content" id="listening-game">
+                    <div class="game-header">
+                        <h2>الاستماع والنطق</h2>
+                        <div class="listening-stats">
+                            <span class="stat">الكلمة: <strong id="listening-counter">0/0</strong></span>
+                        </div>
+                    </div>
+                    <div class="listening-container">
+                        <div class="listen-card">
+                            <button class="listen-btn" onclick="playAudio()">
+                                <span class="listen-icon">🔊</span>
+                                <span class="listen-text">اضغط للاستماع</span>
+                            </button>
+                            <div class="word-display" id="word-display" style="display: none;"></div>
+                        </div>
+                        <div class="listen-options" id="listen-options"></div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn-control" onclick="showListenAnswer()">
+                            إظهار الإجابة
+                        </button>
+                        <button class="btn-control" onclick="nextListenWord()">
+                            التالي <span>→</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- لعبة الذاكرة -->
+                <div class="memory-game game-content" id="memory-game">
+                    <div class="game-header">
+                        <h2>لعبة الذاكرة</h2>
+                        <div class="memory-stats">
+                            <span class="stat">المحاولات: <strong id="moves-counter">0</strong></span>
+                            <span class="stat">الأزواج: <strong id="pairs-counter">0/0</strong></span>
+                        </div>
+                    </div>
+                    <div class="memory-grid" id="memory-grid"></div>
+                </div>
+
+                <!-- أزرار التحكم العامة -->
+                <div class="global-controls">
+                    <button class="btn-back" onclick="backToGameSelection()">
+                        <span>←</span> اختر لعبة أخرى
+                    </button>
+                    <button class="btn-restart" onclick="restartGame()">
+                        <span>↻</span> إعادة اللعبة
+                    </button>
+                </div>
+            </section>
+
+            <!-- صندوق النتائج -->
+            <div class="results-modal" id="results-modal">
+                <div class="results-content">
+                    <div class="results-icon">🎉</div>
+                    <h2>أحسنت!</h2>
+                    <div class="results-stats" id="results-stats"></div>
+                    <div class="results-buttons">
+                        <button class="btn-primary" onclick="restartGame()">إعادة اللعبة</button>
+                        <button class="btn-secondary" onclick="backToGameSelection()">اختر لعبة أخرى</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>مشروع طلابي — شعبة التربية والتكوين</p>
+                <p>© 2025 جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="french-game-script.js"></script>
+</body>
+</html>
